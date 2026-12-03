@@ -1,14 +1,122 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darts Last Man Standing</title>
-<link rel="stylesheet" href="styles.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-</head><body>
-<div class="container">
-<h1>🎯 Darts Last Man Standing</h1>
-<input type="file" id="excelFile" accept=".xlsx">
-<div id="summary"></div>
-<div id="table"></div>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    color:white;
+    font-family:Arial, sans-serif;
+}
+
+.header{
+    background:#0a7a3d;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#222;
+    border-radius:10px;
+    padding:20px;
+    text-align:center;
+}
+
+.number{
+    font-size:36px;
+    font-weight:bold;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#222;
+}
+
+th,td{
+    padding:10px;
+    border:1px solid #444;
+}
+
+th{
+    background:#0a7a3d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🎯 Darts Last Man Standing</h1>
 </div>
-<script src="script.js"></script>
-</body></html>
+
+<div class="container">
+
+<div class="cards">
+    <div class="card">
+        <div>Pot</div>
+        <div class="number">£115</div>
+    </div>
+
+    <div class="card">
+        <div>Entrants</div>
+        <div class="number">23</div>
+    </div>
+
+    <div class="card">
+        <div>Active</div>
+        <div class="number">17</div>
+    </div>
+
+    <div class="card">
+        <div>Round</div>
+        <div class="number">R1</div>
+    </div>
+</div>
+
+<h2>Current Standings</h2>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Status</th>
+<th>180 Pick</th>
+<th>R1 Pick</th>
+</tr>
+
+<tr>
+<td>Joe</td>
+<td>Active</td>
+<td>Searle</td>
+<td>Gilding</td>
+</tr>
+
+<tr>
+<td>Niamh</td>
+<td>Active</td>
+<td>Littler</td>
+<td>Rydz</td>
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
