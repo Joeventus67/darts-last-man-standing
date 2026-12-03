@@ -10,8 +10,10 @@ fetch("LMS.xlsx")
         const settings =
             XLSX.utils.sheet_to_json(settingsSheet, {header:1});
 
-        const players =
-            XLSX.utils.sheet_to_json(lmsSheet);
+       const players =
+    XLSX.utils.sheet_to_json(lmsSheet, {
+        defval: ""
+    });
 
         document.getElementById("tournament").textContent =
             settings[0][1];
@@ -28,8 +30,15 @@ fetch("LMS.xlsx")
         document.getElementById("active").textContent =
             active;
 
-        document.getElementById("pot").textContent =
-            "£" + (players.length * settings[2][1]);
+      document.getElementById("pot").textContent =
+    "£" + (settings[2][1] * players.length);
+
+const players =
+    XLSX.utils.sheet_to_json(lmsSheet, {
+        defval: ""
+    });
+
+console.log(players);
 
         const tbody =
             document.querySelector("#standings tbody");
