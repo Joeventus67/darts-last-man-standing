@@ -8,15 +8,12 @@ fetch("LMS.xlsx")
     const entrantsSheet = workbook.Sheets["Entrants"];
 
     const settings =
-        XLSX.utils.sheet_to_json(settingsSheet, { header: 1 });
+        XLSX.utils.sheet_to_json(settingsSheet, {header:1});
 
-    const entrants =
-        XLSX.utils.sheet_to_json(entrantsSheet, {
-            defval: ""
-        });
+    const rows =
+        XLSX.utils.sheet_to_json(entrantsSheet, {header:1});
 
-    console.log(entrants);
-    alert(JSON.stringify(entrants[0]));
+    const pot = rows[0][0];
 
     document.getElementById("tournament").textContent =
         settings[0][1];
@@ -24,32 +21,33 @@ fetch("LMS.xlsx")
     document.getElementById("round").textContent =
         settings[1][1];
 
-    document.getElementById("Entrants").textContent =
+    const entrants = rows.slice(1);
+
+    document.getElementById("entrants").textContent =
         entrants.length;
 
     const active =
-        entrants.filter(x => x.Status === "Active").length;
+        entrants.filter(r => r[2] === "Active").length;
 
     document.getElementById("active").textContent =
         active;
 
     document.getElementById("pot").textContent =
-        "£" + (settings[2][1] * entrants.length);
+        "£" + pot;
 
     const tbody =
         document.querySelector("#standings tbody");
 
-    entrants.forEach(player => {
+    entrants.forEach(r => {
 
         tbody.innerHTML += `
             <tr>
-                <td>${player.Player || ""}</td>
-                <td>${player.Status || ""}</td>
-                <td>${player["180s"] || ""}</td>
-                <td>${player.R1 || ""}</td>
+                <td>${r[1] || ""}</td>
+                <td>${r[2] || ""}</td>
+                <td>${r[4] || ""}</td>
+                <td>${r[5] || ""}</td>
             </tr>
         `;
-
     });
 
 });
