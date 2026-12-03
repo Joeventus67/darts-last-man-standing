@@ -1,0 +1,1 @@
+Upload your LMS.xlsx file using the file picker. Host on GitHub Pages.
