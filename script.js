@@ -1,1 +1,49 @@
-document.getElementById("excelFile").addEventListener("change",e=>{const f=e.target.files[0];const r=new FileReader();r.onload=x=>{const wb=XLSX.read(x.target.result,{type:"array"});const settings=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1});const data=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[1]],{header:1});document.getElementById('summary').innerHTML='<h2>'+settings[0]?.[1]+'</h2>';let h='<table>';data.forEach((row,i)=>{h+='<tr>'+row.map(c=>i===0?'<th>'+c+'</th>':'<td>'+ (c??'') +'</td>').join('')+'</tr>';});h+='</table>';document.getElementById('table').innerHTML=h;};r.readAsArrayBuffer(f);});
+fetch("LMS.xlsx")
+    .then(response => response.arrayBuffer())
+    .then(data => {
+
+        const workbook = XLSX.read(data);
+
+        const settingsSheet = workbook.Sheets["Settings"];
+        const lmsSheet = workbook.Sheets["LMS"];
+
+        const settings =
+            XLSX.utils.sheet_to_json(settingsSheet, {header:1});
+
+        const players =
+            XLSX.utils.sheet_to_json(lmsSheet);
+
+        document.getElementById("tournament").textContent =
+            settings[0][1];
+
+        document.getElementById("round").textContent =
+            settings[1][1];
+
+        document.getElementById("entrants").textContent =
+            players.length;
+
+        const active =
+            players.filter(p => p.Status === "Active").length;
+
+        document.getElementById("active").textContent =
+            active;
+
+        document.getElementById("pot").textContent =
+            "£" + (players.length * settings[2][1]);
+
+        const tbody =
+            document.querySelector("#standings tbody");
+
+        players.forEach(player => {
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${player.Player}</td>
+                    <td>${player.Status}</td>
+                    <td>${player["180s"] || ""}</td>
+                    <td>${player.R1 || ""}</td>
+                </tr>
+            `;
+        });
+
+    });
