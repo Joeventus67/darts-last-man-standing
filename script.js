@@ -5,7 +5,7 @@ fetch("LMS.xlsx")
         const workbook = XLSX.read(data);
 
         const settingsSheet = workbook.Sheets["Settings"];
-        const lmsSheet = workbook.Sheets["LMS"];
+        const lmsSheet = workbook.Sheets["entrants"];
 
         const settings =
             XLSX.utils.sheet_to_json(settingsSheet, {header:1});
