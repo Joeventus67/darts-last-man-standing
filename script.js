@@ -5,7 +5,7 @@ fetch("LMS.xlsx")
     const workbook = XLSX.read(data);
 
     const settingsSheet = workbook.Sheets["settings"];
-    const entrantsSheet = workbook.Sheets["entrants"];
+    const entrantsSheet = workbook.Sheets["Entrants"];
 
     const settings =
         XLSX.utils.sheet_to_json(settingsSheet, { header: 1 });
@@ -24,7 +24,7 @@ fetch("LMS.xlsx")
     document.getElementById("round").textContent =
         settings[1][1];
 
-    document.getElementById("entrants").textContent =
+    document.getElementById("Entrants").textContent =
         entrants.length;
 
     const active =
