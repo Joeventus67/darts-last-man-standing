@@ -4,7 +4,6 @@ fetch("LMS.xlsx")
 
         const workbook = XLSX.read(data);
 
-        // Read sheets
         const settings =
             XLSX.utils.sheet_to_json(
                 workbook.Sheets["Settings"],
@@ -17,33 +16,29 @@ fetch("LMS.xlsx")
                 { header: 1 }
             );
 
-        // Settings
         const tournament = settings[0][1];
         const currentRound = settings[1][1];
 
-        // Entrants data
         const pot = rows[0][0];
         const entrants = rows.slice(1);
 
         // Dashboard
 
-        document.getElementById("tournament").textContent =
-            tournament;
+        const tournamentEl = document.getElementById("tournament");
+        const roundEl = document.getElementById("round");
+        const potEl = document.getElementById("pot");
+        const entrantsEl = document.getElementById("entrants");
+        const activeEl = document.getElementById("active");
 
-        document.getElementById("round").textContent =
-            currentRound;
-
-        document.getElementById("pot").textContent =
-            "£" + pot;
-
-        document.getElementById("entrants").textContent =
-            entrants.length;
+        if (tournamentEl) tournamentEl.textContent = tournament;
+        if (roundEl) roundEl.textContent = currentRound;
+        if (potEl) potEl.textContent = "£" + pot;
+        if (entrantsEl) entrantsEl.textContent = entrants.length;
 
         const activeCount =
             entrants.filter(r => r[2] === "Active").length;
 
-        document.getElementById("active").textContent =
-            activeCount;
+        if (activeEl) activeEl.textContent = activeCount;
 
         // Standings table
 
@@ -96,26 +91,22 @@ fetch("LMS.xlsx")
         const leaderboardBody =
             document.querySelector("#leaderboard tbody");
 
-        if (leaderboardBody) {
+        leaderboardBody.innerHTML = "";
 
-            leaderboardBody.innerHTML = "";
+        Object.entries(picks)
+            .sort((a, b) => b[1] - a[1])
+            .forEach(([player, count]) => {
 
-            Object.entries(picks)
-                .sort((a, b) => b[1] - a[1])
-                .forEach(([player, count]) => {
+                const row = document.createElement("tr");
 
-                    const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${player}</td>
+                    <td>${count}</td>
+                `;
 
-                    row.innerHTML = `
-                        <td>${player}</td>
-                        <td>${count}</td>
-                    `;
+                leaderboardBody.appendChild(row);
 
-                    leaderboardBody.appendChild(row);
-
-                });
-
-        }
+            });
 
     })
     .catch(error => {
