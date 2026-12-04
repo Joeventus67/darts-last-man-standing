@@ -1,5 +1,4 @@
-fetch("LMS.xlsx")
-    .then(response => response.arrayBuffer())
+fetch("LMS.xlsx?v=" + new Date().getTime())    .then(response => response.arrayBuffer())
     .then(data => {
 
         const workbook = XLSX.read(data);
