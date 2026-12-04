@@ -107,6 +107,44 @@ fetch("LMS.xlsx")
                 leaderboardBody.appendChild(row);
 
             });
+// Who picked who
+
+const pickGroups = {};
+
+entrants.forEach(r => {
+
+    const entrantName = r[1];
+    const roundPick = r[5];
+
+    if (!roundPick) return;
+
+    if (!pickGroups[roundPick]) {
+        pickGroups[roundPick] = [];
+    }
+
+    pickGroups[roundPick].push(entrantName);
+
+});
+
+const pickedWhoBody =
+    document.querySelector("#pickedWho tbody");
+
+pickedWhoBody.innerHTML = "";
+
+Object.entries(pickGroups)
+    .sort((a, b) => b[1].length - a[1].length)
+    .forEach(([pick, names]) => {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${pick}</td>
+            <td>${names.join(", ")}</td>
+        `;
+
+        pickedWhoBody.appendChild(row);
+
+    });
 
     })
     .catch(error => {
