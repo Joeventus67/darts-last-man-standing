@@ -5,7 +5,7 @@ fetch("LMS.xlsx")
         const workbook = XLSX.read(data);
 
         // Sheets
-        const settingsSheet = workbook.Sheets["settings"];
+        const settingsSheet = workbook.Sheets["Settings"];
         const entrantsSheet = workbook.Sheets["Entrants"];
 
         // Read settings
