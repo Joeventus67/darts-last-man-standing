@@ -81,6 +81,33 @@ if (r[2] === "Awaiting selection")
         tbody.appendChild(row);
 
     });
+const picks = {};
+
+entrants.forEach(r => {
+
+    const player = r[4];
+
+    if (!player) return;
+
+    picks[player] = (picks[player] || 0) + 1;
+
+});
+
+const leaderboardBody =
+    document.querySelector("#leaderboard tbody");
+
+Object.entries(picks)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([player, count]) => {
+
+        leaderboardBody.innerHTML += `
+            <tr>
+                <td>${player}</td>
+                <td>${count}</td>
+            </tr>
+        `;
+
+    });
 
 })
 .catch(error => {
