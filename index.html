@@ -20,30 +20,29 @@
 
 <div class="container">
 
-  <div class="cards">
+    <div class="cards">
 
-    <div class="card">
-        <h3>Pot</h3>
-        <div id="pot" class="number">-</div>
+        <div class="card">
+            <h3>Pot</h3>
+            <div id="pot" class="number">-</div>
+        </div>
+
+        <div class="card">
+            <h3>Entrants</h3>
+            <div id="entrants" class="number">-</div>
+        </div>
+
+        <div class="card">
+            <h3>Active</h3>
+            <div id="active" class="number">-</div>
+        </div>
+
+        <div class="card">
+            <h3>Round</h3>
+            <div id="round" class="number">-</div>
+        </div>
+
     </div>
-
-    <div class="card">
-        <h3>Entrants</h3>
-        <div id="entrants" class="number">-</div>
-    </div>
-
-    <div class="card">
-        <h3>Active</h3>
-        <div id="active" class="number">-</div>
-    </div>
-
-
-    <div class="card">
-        <h3>Round</h3>
-        <div id="round" class="number">-</div>
-    </div>
-
-</div>
 
     <h2>Current Standings</h2>
 
@@ -53,45 +52,46 @@
                 <th>Player</th>
                 <th>Status</th>
                 <th>180 Pick</th>
-                <th>R1</th>
+                <th>R1 Pick</th>
             </tr>
         </thead>
         <tbody></tbody>
     </table>
-<h2>🎯 180 Leaderboard</h2>
 
-<table id="leaderboard">
-    <thead>
-        <tr>
-            <th>Player</th>
-            <th>Selections</th>
-        </tr>
-    </thead>
-    <tbody></tbody>
-</table>
-<h2>🎯 Who Picked Who?</h2>
+    <h2>🎯 Who Picked Who?</h2>
 
-<table id="pickedWho">
-    <thead>
-        <tr>
-            <th>Pick</th>
-            <th>Entrants</th>
-        </tr>
-    </thead>
-    <tbody></tbody>
-</table>
-<h2>📋 Rules</h2>
+    <table id="pickedWho">
+        <thead>
+            <tr>
+                <th>Pick</th>
+                <th>Entrants</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
 
-<div class="card">
-    <p>
-        Pick one player each round.
-        If that player wins, you progress.
-        If that player loses, you are eliminated.
-        You cannot select the same player twice.
-        The player who survives furthest wins the pot.
-        Any tie is decided by the pre-selected player with the most tournament 180s.
-    </p>
-</div>
+    <h2>📋 Rules</h2>
+
+    <div class="card">
+        <p>
+            Pick one player each round. If that player wins, you progress to the next round.
+            If that player loses, you are eliminated.
+        </p>
+
+        <p>
+            You cannot select the same player more than once during the tournament.
+        </p>
+
+        <p>
+            The entrant who survives furthest wins the pot.
+        </p>
+
+        <p>
+            If two or more entrants finish at the same stage,
+            the tie will be decided by whose nominated 180s player records the most tournament 180s.
+        </p>
+    </div>
+
 </div>
 
 <script src="script.js"></script>
