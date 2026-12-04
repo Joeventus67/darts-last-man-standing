@@ -16,9 +16,6 @@ fetch("LMS.xlsx")
             { header: 1 }
         );
 
-    console.log("Settings:", settings);
-    console.log("Rows:", rows);
-
     const tournament = settings[0][1];
     const currentRound = settings[1][1];
 
