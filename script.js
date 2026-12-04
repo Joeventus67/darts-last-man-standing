@@ -1,116 +1,127 @@
 fetch("LMS.xlsx")
-.then(response => response.arrayBuffer())
-.then(data => {
+    .then(response => response.arrayBuffer())
+    .then(data => {
 
-    const workbook = XLSX.read(data);
+        const workbook = XLSX.read(data);
 
-    const settings =
-        XLSX.utils.sheet_to_json(
-            workbook.Sheets["Settings"],
-            { header: 1 }
-        );
+        // Read sheets
+        const settings =
+            XLSX.utils.sheet_to_json(
+                workbook.Sheets["Settings"],
+                { header: 1 }
+            );
 
-    const rows =
-        XLSX.utils.sheet_to_json(
-            workbook.Sheets["Entrants"],
-            { header: 1 }
-        );
+        const rows =
+            XLSX.utils.sheet_to_json(
+                workbook.Sheets["Entrants"],
+                { header: 1 }
+            );
 
-    const tournament = settings[0][1];
-    const currentRound = settings[1][1];
+        // Settings
+        const tournament = settings[0][1];
+        const currentRound = settings[1][1];
 
-    const pot = rows[0][0];
-    const entrants = rows.slice(1);
+        // Entrants data
+        const pot = rows[0][0];
+        const entrants = rows.slice(1);
 
-    document.getElementById("tournament").textContent =
-        tournament;
+        // Dashboard
 
-    document.getElementById("round").textContent =
-        currentRound;
+        document.getElementById("tournament").textContent =
+            tournament;
 
-    document.getElementById("pot").textContent =
-        "£" + pot;
+        document.getElementById("round").textContent =
+            currentRound;
 
-    document.getElementById("entrants").textContent =
-        entrants.length;
+        document.getElementById("pot").textContent =
+            "£" + pot;
 
- const activeCount =
-    entrants.filter(r => r[2] === "Active").length;
+        document.getElementById("entrants").textContent =
+            entrants.length;
 
-const awaitingPaymentCount =
-    entrants.filter(r => r[2] === "Awaiting payment").length;
+        const activeCount =
+            entrants.filter(r => r[2] === "Active").length;
 
-const awaitingSelectionCount =
-    entrants.filter(r => r[2] === "Awaiting selection").length;
+        document.getElementById("active").textContent =
+            activeCount;
 
-document.getElementById("active").textContent =
-    activeCount;
+        // Standings table
 
-document.getElementById("awaitingPayment").textContent =
-    awaitingPaymentCount;
+        const standingsBody =
+            document.querySelector("#standings tbody");
 
-document.getElementById("awaitingSelection").textContent =
-    awaitingSelectionCount;
+        standingsBody.innerHTML = "";
 
-    const tbody =
-        document.querySelector("#standings tbody");
+        entrants.forEach(r => {
 
-    tbody.innerHTML = "";
+            let statusClass = "";
 
-    entrants.forEach(r => {
+            if (r[2] === "Active") {
+                statusClass = "status-active";
+            } else if (r[2] === "Awaiting payment") {
+                statusClass = "status-payment";
+            } else if (r[2] === "Awaiting selection") {
+                statusClass = "status-selection";
+            }
 
-        const row = document.createElement("tr");
-let statusClass = "";
+            const row = document.createElement("tr");
 
-if (r[2] === "Active")
-    statusClass = "status-active";
+            row.innerHTML = `
+                <td>${r[1] || ""}</td>
+                <td class="${statusClass}">
+                    ${r[2] || ""}
+                </td>
+                <td>${r[4] || ""}</td>
+                <td>${r[5] || ""}</td>
+            `;
 
-if (r[2] === "Awaiting payment")
-    statusClass = "status-payment";
+            standingsBody.appendChild(row);
 
-if (r[2] === "Awaiting selection")
-    statusClass = "status-selection";
-        row.innerHTML = `
-            <td>${r[1] || ""}</td>
-<td class="${statusClass}">
-    ${r[2] || ""}
-</td>            <td>${r[4] || ""}</td>
-            <td>${r[5] || ""}</td>
-        `;
+        });
 
-        tbody.appendChild(row);
+        // 180 leaderboard
+
+        const picks = {};
+
+        entrants.forEach(r => {
+
+            const player = r[4];
+
+            if (!player) return;
+
+            picks[player] = (picks[player] || 0) + 1;
+
+        });
+
+        const leaderboardBody =
+            document.querySelector("#leaderboard tbody");
+
+        if (leaderboardBody) {
+
+            leaderboardBody.innerHTML = "";
+
+            Object.entries(picks)
+                .sort((a, b) => b[1] - a[1])
+                .forEach(([player, count]) => {
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                        <td>${player}</td>
+                        <td>${count}</td>
+                    `;
+
+                    leaderboardBody.appendChild(row);
+
+                });
+
+        }
+
+    })
+    .catch(error => {
+
+        console.error(error);
+
+        alert("Error: " + error.message);
 
     });
-const picks = {};
-
-entrants.forEach(r => {
-
-    const player = r[4];
-
-    if (!player) return;
-
-    picks[player] = (picks[player] || 0) + 1;
-
-});
-
-const leaderboardBody =
-    document.querySelector("#leaderboard tbody");
-
-Object.entries(picks)
-    .sort((a, b) => b[1] - a[1])
-    .forEach(([player, count]) => {
-
-        leaderboardBody.innerHTML += `
-            <tr>
-                <td>${player}</td>
-                <td>${count}</td>
-            </tr>
-        `;
-
-    });
-
-})
-.catch(error => {
-    console.error(error);
-    alert(error.message);
-});
