@@ -1,53 +1,86 @@
 fetch("LMS.xlsx")
-.then(response => response.arrayBuffer())
-.then(data => {
+    .then(response => response.arrayBuffer())
+    .then(data => {
 
-    const workbook = XLSX.read(data);
+        const workbook = XLSX.read(data);
 
-    const settingsSheet = workbook.Sheets["settings"];
-    const entrantsSheet = workbook.Sheets["Entrants"];
+        // Sheets
+        const settingsSheet = workbook.Sheets["settings"];
+        const entrantsSheet = workbook.Sheets["Entrants"];
 
-    const settings =
-        XLSX.utils.sheet_to_json(settingsSheet, {header:1});
+        // Read settings
+        const settings =
+            XLSX.utils.sheet_to_json(settingsSheet, { header: 1 });
 
-    const rows =
-        XLSX.utils.sheet_to_json(entrantsSheet, {header:1});
+        // Read entrants sheet as arrays
+        const rows =
+            XLSX.utils.sheet_to_json(entrantsSheet, { header: 1 });
 
-    const pot = rows[0][0];
+        console.log("Settings:", settings);
+        console.log("Rows:", rows);
 
-    document.getElementById("tournament").textContent =
-        settings[0][1];
+        // Safety check
+        if (!rows || rows.length < 2) {
+            alert("No entrant data found");
+            return;
+        }
 
-    document.getElementById("round").textContent =
-        settings[1][1];
+        // First row contains headers and pot value
+        const pot = rows[0][0];
 
-    const entrants = rows.slice(1);
+        // All other rows are entrants
+        const entrants = rows.slice(1);
 
-    document.getElementById("entrants").textContent =
-        entrants.length;
+        // Dashboard
+        document.getElementById("tournament").textContent =
+            settings[0][1];
 
-    const active =
-        entrants.filter(r => r[2] === "Active").length;
+        document.getElementById("round").textContent =
+            settings[1][1];
 
-    document.getElementById("active").textContent =
-        active;
+        document.getElementById("pot").textContent =
+            "£" + pot;
 
-    document.getElementById("pot").textContent =
-        "£" + pot;
+        document.getElementById("entrants").textContent =
+            entrants.length;
 
-    const tbody =
-        document.querySelector("#standings tbody");
+        const activeCount =
+            entrants.filter(row => row[2] === "Active").length;
 
-    entrants.forEach(r => {
+        document.getElementById("active").textContent =
+            activeCount;
 
-        tbody.innerHTML += `
-            <tr>
-                <td>${r[1] || ""}</td>
-                <td>${r[2] || ""}</td>
-                <td>${r[4] || ""}</td>
-                <td>${r[5] || ""}</td>
-            </tr>
-        `;
+        // Table
+        const tbody =
+            document.querySelector("#standings tbody");
+
+        tbody.innerHTML = "";
+
+        entrants.forEach(row => {
+
+            const player = row[1] || "";
+            const status = row[2] || "";
+            const pick180 = row[4] || "";
+            const r1 = row[5] || "";
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${player}</td>
+                    <td>${status}</td>
+                    <td>${pick180}</td>
+                    <td>${r1}</td>
+                </tr>
+            `;
+
+        });
+
+    })
+    .catch(error => {
+
+        console.error(error);
+
+        alert(
+            "Error loading LMS.xlsx. Open F12 and check the Console."
+        );
+
     });
-
-});
