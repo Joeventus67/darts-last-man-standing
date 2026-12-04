@@ -51,11 +51,21 @@ fetch("LMS.xlsx")
     entrants.forEach(r => {
 
         const row = document.createElement("tr");
+let statusClass = "";
 
+if (r[2] === "Active")
+    statusClass = "status-active";
+
+if (r[2] === "Awaiting payment")
+    statusClass = "status-payment";
+
+if (r[2] === "Awaiting selection")
+    statusClass = "status-selection";
         row.innerHTML = `
             <td>${r[1] || ""}</td>
-            <td>${r[2] || ""}</td>
-            <td>${r[4] || ""}</td>
+<td class="${statusClass}">
+    ${r[2] || ""}
+</td>            <td>${r[4] || ""}</td>
             <td>${r[5] || ""}</td>
         `;
 
