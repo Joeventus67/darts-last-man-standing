@@ -37,11 +37,23 @@ fetch("LMS.xlsx")
     document.getElementById("entrants").textContent =
         entrants.length;
 
-    const activeCount =
-        entrants.filter(r => r[2] === "Active").length;
+ const activeCount =
+    entrants.filter(r => r[2] === "Active").length;
 
-    document.getElementById("active").textContent =
-        activeCount;
+const awaitingPaymentCount =
+    entrants.filter(r => r[2] === "Awaiting payment").length;
+
+const awaitingSelectionCount =
+    entrants.filter(r => r[2] === "Awaiting selection").length;
+
+document.getElementById("active").textContent =
+    activeCount;
+
+document.getElementById("awaitingPayment").textContent =
+    awaitingPaymentCount;
+
+document.getElementById("awaitingSelection").textContent =
+    awaitingSelectionCount;
 
     const tbody =
         document.querySelector("#standings tbody");
