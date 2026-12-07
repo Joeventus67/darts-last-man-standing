@@ -1,4 +1,5 @@
-fetch("LMS.xlsx?v=" + new Date().getTime())    .then(response => response.arrayBuffer())
+fetch("LMS.xlsx?v=" + new Date().getTime())   
+ .then(response => response.arrayBuffer())
     .then(data => {
 
         const workbook = XLSX.read(data);
@@ -59,6 +60,9 @@ fetch("LMS.xlsx?v=" + new Date().getTime())    .then(response => response.arrayB
             }
 
             const row = document.createElement("tr");
+if (r[2] === "Out") {
+    row.classList.add("out-row");
+}
 
             row.innerHTML = `
                 <td>${r[1] || ""}</td>

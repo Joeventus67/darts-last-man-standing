@@ -83,6 +83,15 @@ tr:hover {
     font-weight: bold;
 }
 
+tr.out-row {
+    background-color: rgba(239, 68, 68, 0.15);
+}
+
+tr.out-row:hover {
+    background-color: rgba(239, 68, 68, 0.25);
+}
+
+
 h2 {
     margin-top: 30px;
 }
