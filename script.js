@@ -51,13 +51,15 @@ fetch("LMS.xlsx?v=" + new Date().getTime())
 
             let statusClass = "";
 
-            if (r[2] === "Active") {
-                statusClass = "status-active";
-            } else if (r[2] === "Awaiting payment") {
-                statusClass = "status-payment";
-            } else if (r[2] === "Awaiting selection") {
-                statusClass = "status-selection";
-            }
+          if (r[2] === "Active") {
+    statusClass = "status-active";
+} else if (r[2] === "Awaiting payment") {
+    statusClass = "status-payment";
+} else if (r[2] === "Awaiting selection") {
+    statusClass = "status-selection";
+} else if (r[2] === "Out") {
+    statusClass = "status-out";
+}
 
             const row = document.createElement("tr");
 if (r[2] === "Out") {

@@ -83,6 +83,11 @@ tr:hover {
     font-weight: bold;
 }
 
+.status-out {
+    color: #ef4444;
+    font-weight: bold;
+}
+
 tr.out-row {
     background-color: rgba(239, 68, 68, 0.15);
 }
