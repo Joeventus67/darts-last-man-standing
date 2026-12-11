@@ -67,13 +67,14 @@ if (r[2] === "Out") {
 }
 
             row.innerHTML = `
-                <td>${r[1] || ""}</td>
-                <td class="${statusClass}">
-                    ${r[2] || ""}
-                </td>
-                <td>${r[4] || ""}</td>
-                <td>${r[5] || ""}</td>
-            `;
+    <td>${r[1] || ""}</td>
+    <td class="${statusClass}">
+        ${r[2] || ""}
+    </td>
+    <td>${r[4] || ""}</td>
+    <td>${r[5] || ""}</td>
+    <td>${r[6] || ""}</td>
+`;
 
             standingsBody.appendChild(row);
 
