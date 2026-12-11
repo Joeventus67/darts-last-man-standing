@@ -61,12 +61,14 @@ fetch("LMS.xlsx?v=" + new Date().getTime())
     statusClass = "status-out";
 }
 
-            const row = document.createElement("tr");
+const row = document.createElement("tr");
+
+// Highlight eliminated entrants
 if (r[2] === "Out") {
     row.classList.add("out-row");
 }
 
-            row.innerHTML = `
+row.innerHTML = `
     <td>${r[1] || ""}</td>
     <td class="${statusClass}">
         ${r[2] || ""}
@@ -76,7 +78,7 @@ if (r[2] === "Out") {
     <td>${r[6] || ""}</td>
 `;
 
-            standingsBody.appendChild(row);
+standingsBody.appendChild(row);
 
         });
 
