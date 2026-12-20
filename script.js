@@ -76,6 +76,7 @@ row.innerHTML = `
     <td>${r[4] || ""}</td>
     <td>${r[5] || ""}</td>
     <td>${r[6] || ""}</td>
+    <td>${r[7] || ""}</td>
 `;
 
 standingsBody.appendChild(row);
