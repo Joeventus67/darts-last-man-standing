@@ -94,7 +94,7 @@ standingsBody.appendChild(row);
         entrants.forEach(r => {
 
             const entrantName = r[1];
-            const pick = r[5];
+            const pick = r[6];
 
             if (!pick) return;
 
